@@ -5,6 +5,7 @@ const WHATSAPP_NUMBER = "6282136286721";
 const YOUTUBE_VIDEO_ID = "Q49pnA4jsp8";
 
 const introScreen = document.getElementById("introScreen");
+const introCard = document.getElementById("introCard");
 const openLetterBtn = document.getElementById("openLetterBtn");
 const mainPage = document.getElementById("mainPage");
 
@@ -46,7 +47,9 @@ async function startPlayback() {
       setPlayingUI(true, "Sedang diputar...");
     } catch {
       spotifyWrap.hidden = false;
-      setPlayingUI(false, "Sentuh play di pemutar Spotify di bawah");
+      toggleSourceBtn.setAttribute("aria-expanded", "true");
+      toggleSourceBtn.textContent = "Tutup";
+      setPlayingUI(false, "Sentuh play di Spotify");
     }
     return;
   }
@@ -118,6 +121,7 @@ const dots = document.querySelectorAll("#slideDots .dot");
 const prevSlideBtn = document.getElementById("prevSlideBtn");
 const nextSlideBtn = document.getElementById("nextSlideBtn");
 const progressFill = document.getElementById("progressFill");
+const swipeHint = document.getElementById("swipeHint");
 let currentSlide = 0;
 
 function showSlide(index) {
@@ -136,16 +140,23 @@ function showSlide(index) {
     progressFill.style.width = `${pct}%`;
   }
 
+  if (swipeHint && currentSlide > 0) {
+    swipeHint.classList.add("is-hidden");
+  }
+
   prevSlideBtn.disabled = currentSlide === 0;
   nextSlideBtn.style.visibility = currentSlide === slides.length - 1 ? "hidden" : "visible";
 }
 
-// Buka surat langsung ke halaman 1
+// Buka surat dengan transisi amplop singkat & langsung masuk ke slide 1
 openLetterBtn.addEventListener("click", () => {
   startPlayback();
-  introScreen.hidden = true;
-  mainPage.hidden = false;
-  showSlide(0);
+  introCard.classList.add("is-opening");
+  setTimeout(() => {
+    introScreen.hidden = true;
+    mainPage.hidden = false;
+    showSlide(0);
+  }, 240);
 });
 
 prevSlideBtn.addEventListener("click", () => {
@@ -154,6 +165,18 @@ prevSlideBtn.addEventListener("click", () => {
 
 nextSlideBtn.addEventListener("click", () => {
   showSlide(currentSlide + 1);
+});
+
+// Navigasi keyboard (panah kiri/kanan)
+document.addEventListener("keydown", (e) => {
+  if (mainPage.hidden) return;
+  if (document.activeElement && document.activeElement.tagName === "INPUT") return;
+
+  if (e.key === "ArrowRight") {
+    showSlide(currentSlide + 1);
+  } else if (e.key === "ArrowLeft") {
+    showSlide(currentSlide - 1);
+  }
 });
 
 // Dukungan swipe kiri/kanan di HP
@@ -172,7 +195,7 @@ letterCard.addEventListener(
   "touchend",
   (e) => {
     const diff = e.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(diff) > 48) {
+    if (Math.abs(diff) > 45) {
       if (diff < 0 && currentSlide < slides.length - 1) {
         showSlide(currentSlide + 1);
       } else if (diff > 0 && currentSlide > 0) {
@@ -197,15 +220,31 @@ playBtn.addEventListener("click", async () => {
   }
 });
 
+// Popover Spotify (tidak menggeser layout)
 toggleSourceBtn.addEventListener("click", () => {
   const isHidden = spotifyWrap.hidden;
   spotifyWrap.hidden = !isHidden;
-  toggleSourceBtn.textContent = isHidden ? "Tutup Spotify" : "Spotify";
+  toggleSourceBtn.setAttribute("aria-expanded", String(isHidden));
+  toggleSourceBtn.textContent = isHidden ? "Tutup" : "Spotify";
 });
 
-// Efek bunga mekar kecil saat layar disentuh
+// Efek cahaya Lumos halus mengikuti kursor/sentuhan
+const cursorLumos = document.getElementById("cursorLumos");
+if (cursorLumos && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.addEventListener(
+    "pointermove",
+    (e) => {
+      cursorLumos.style.left = `${e.clientX}px`;
+      cursorLumos.style.top = `${e.clientY}px`;
+      cursorLumos.style.opacity = "1";
+    },
+    { passive: true }
+  );
+}
+
+// Efek bunga mekar merah-emas saat layar disentuh
 document.addEventListener("click", (e) => {
-  if (e.target.closest("button, a, iframe")) return;
+  if (e.target.closest("button, a, iframe, input")) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const bloom = document.createElement("div");
@@ -223,7 +262,7 @@ document.addEventListener("click", (e) => {
   setTimeout(() => bloom.remove(), 900);
 });
 
-// Animasi bunga & kelopak jatuh lembut di latar belakang
+// Animasi bunga & kelopak merah-emas jatuh lembut
 (function initParticles() {
   const canvas = document.getElementById("particlesCanvas");
   if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -237,7 +276,7 @@ document.addEventListener("click", (e) => {
     "rgba(184, 46, 46, 0.55)",
     "rgba(211, 166, 37, 0.55)",
     "rgba(148, 27, 30, 0.5)",
-    "rgba(243, 210, 122, 0.5)"
+    "rgba(243, 210, 122, 0.5)",
   ];
 
   function resize() {
@@ -329,27 +368,33 @@ document.addEventListener("click", (e) => {
   requestAnimationFrame(tick);
 })();
 
-// Pilihan respons sopan
+// Pilihan respons & pesan custom ke WhatsApp
 const respButtons = document.querySelectorAll(".resp-btn");
-const responseFeedback = document.getElementById("responseFeedback");
-const feedbackText = document.getElementById("feedbackText");
+const customReplyInput = document.getElementById("customReplyInput");
 const waLink = document.getElementById("waLink");
+
+function updateWhatsAppLink(message) {
+  const clean = message.trim();
+  if (!clean) {
+    waLink.hidden = true;
+    return;
+  }
+  const encoded = encodeURIComponent(clean);
+  waLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encoded}`;
+  waLink.hidden = false;
+}
 
 respButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
     respButtons.forEach((b) => b.classList.remove("is-selected"));
     btn.classList.add("is-selected");
-
     const message = btn.dataset.reply || "";
-    responseFeedback.hidden = false;
-    feedbackText.textContent = `Pilihanmu: "${message}" — Terima kasih sudah meluangkan waktu untuk membaca.`;
-
-    if (WHATSAPP_NUMBER.trim() !== "") {
-      const encoded = encodeURIComponent(message);
-      waLink.href = `https://wa.me/${WHATSAPP_NUMBER.trim()}?text=${encoded}`;
-      waLink.hidden = false;
-    } else {
-      waLink.hidden = true;
-    }
+    customReplyInput.value = message;
+    updateWhatsAppLink(message);
   });
+});
+
+customReplyInput.addEventListener("input", () => {
+  respButtons.forEach((b) => b.classList.remove("is-selected"));
+  updateWhatsAppLink(customReplyInput.value);
 });
