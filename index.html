@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Untuk Nur</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Tekstur kertas & cahaya hangat -->
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <canvas id="particlesCanvas"></canvas>
+  </div>
+
+  <!-- Sampul Pembuka -->
+  <section id="introScreen" class="intro-screen" aria-label="Pembuka surat">
+    <div class="intro-card">
+      <p class="intro-to">untuk Nur</p>
+      <h1 class="intro-title">Ada sesuatu yang sudah lama ingin kusampaikan dengan tenang.</h1>
+      <p class="intro-note">
+        Baca pelan-pelan saja, saat harimu sedang tidak sibuk.
+      </p>
+      <button id="openLetterBtn" class="open-btn" type="button">
+        <span>Buka Surat</span>
+        <span class="open-btn-sub">♪ wave to earth — love.</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Isi Surat -->
+  <main id="mainPage" class="page" hidden>
+    <!-- Pemutar Musik Minimalis -->
+    <section class="music-bar" aria-label="Pemutar lagu">
+      <button
+        id="playBtn"
+        class="play-btn"
+        type="button"
+        aria-label="Putar atau jeda lagu wave to earth - love."
+        aria-pressed="false"
+      >
+        <span class="vinyl" id="vinylDisc" aria-hidden="true">
+          <span class="vinyl-center"></span>
+        </span>
+        <span class="play-state" id="playStateIcon" aria-hidden="true">▶</span>
+      </button>
+
+      <div class="track-info">
+        <p class="track-title">love. <span class="track-artist">— wave to earth</span></p>
+        <p id="playerStatus" class="track-status">Menyiapkan lagu...</p>
+      </div>
+
+      <button id="toggleSourceBtn" class="source-btn" type="button">
+        Spotify
+      </button>
+
+      <!-- YouTube IFrame (audio) -->
+      <div class="yt-hidden" aria-hidden="true">
+        <div id="ytPlayer"></div>
+      </div>
+
+      <!-- Fallback audio lokal jika ada love.mp3 -->
+      <audio id="localAudio" preload="none" src="love.mp3"></audio>
+    </section>
+
+    <div id="spotifyWrap" class="spotify-wrap" hidden>
+      <iframe
+        style="border-radius: 14px"
+        src="https://open.spotify.com/embed/track/5mtTAScDytxMMqZj14NmlN?utm_source=generator&theme=0"
+        width="100%"
+        height="152"
+        frameborder="0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+        title="wave to earth - love. di Spotify"
+      ></iframe>
+    </div>
+
+    <article class="letter">
+      <header class="letter-header reveal">
+        <p class="salutation">Hai Nur,</p>
+      </header>
+
+      <div class="letter-body">
+        <p class="reveal">
+          Aku nggak tahu kapan waktu yang paling tepat buat ngomongin ini langsung, jadi aku tulis di sini saja—supaya kamu bisa bacanya pelan-pelan, tanpa harus merasa terburu-buru atau terbebani.
+        </p>
+
+        <p class="reveal">
+          Kalau aku ingat lagi ke belakang, aku sadar banget dulu aku sering bikin kamu capek. Aku terjebak di pola yang sama terus-menerus: kita bertengkar, aku minta maaf, kita baikan, lalu aku ulangi lagi hal yang sama. Waktu itu aku belum cukup dewasa untuk benar-benar menjaga perasaanmu, padahal kamu sudah berusaha sabar berkali-kali.
+        </p>
+
+        <p class="reveal">
+          Maaf ya, untuk semua lelah dan luka yang sempat aku titipkan di hari-harimu. Kamu nggak pernah pantas menerima perlakuan seperti itu.
+        </p>
+
+        <div class="soft-break reveal" aria-hidden="true">✦</div>
+
+        <p class="reveal">
+          Setelah semua yang terjadi, banyak hal yang pelan-pelan aku benahi dari diriku sendiri. Sekarang aku jauh lebih menghargai hidup, lebih tenang melihat banyak hal, dan nggak lagi gegabah seperti dulu. Aku juga bersyukur sekarang dikelilingi teman-teman yang baik dan selalu ada buat mendukungku—yang sering mengingatkanku untuk terus jadi orang yang lebih baik setiap harinya.
+        </p>
+
+        <p class="reveal">
+          Aku cerita ini bukan untuk pamer atau minta pengakuan, tapi supaya kamu tahu bahwa semua pelajaran dari kita dulu nggak pernah sia-sia. Kamu pernah jadi bagian berharga yang ikut membentuk diriku hari ini.
+        </p>
+
+        <p class="reveal">
+          Lagu ini selalu mengingatkanku pada ketenangan—hal yang dulu gagal aku jaga saat bersamamu. Aku nggak menuntut balasan apa-apa dari tulisan ini. Aku cuma ingin meluruskan semuanya dengan baik, dan mendoakan hal-hal paling hangat untuk hidupmu ke depan.
+        </p>
+
+        <p class="reveal">
+          Jaga diri baik-baik ya. Terima kasih pernah hadir dan memberi warna yang nggak pernah benar-benar hilang.
+        </p>
+      </div>
+
+      <footer class="letter-footer reveal">
+        <p class="closing">Selalu mendoakan yang baik untukmu,</p>
+        <p class="signature">Dari aku, yang selalu mendoakanmu.</p>
+      </footer>
+    </article>
+
+    <!-- Pilihan Respons Lembut -->
+    <section class="response-card reveal" aria-label="Pilihan respons">
+      <p class="response-prompt">
+        Nggak ada keharusan untuk membalas. Tapi kalau kamu ingin meninggalkan tanda:
+      </p>
+      <div class="response-actions">
+        <button
+          class="resp-btn"
+          type="button"
+          data-reply="Aku sudah baca semuanya. Terima kasih sudah mau jujur dan berubah jadi lebih baik."
+        >
+          Aku sudah baca, terima kasih
+        </button>
+        <button
+          class="resp-btn"
+          type="button"
+          data-reply="Aku sudah baca, tapi aku masih butuh waktu untuk sendiri dulu."
+        >
+          Aku masih butuh waktu
+        </button>
+        <button
+          class="resp-btn"
+          type="button"
+          data-reply="Aku sudah baca. Kalau kamu senggang, boleh kita ngobrol sebentar?"
+        >
+          Boleh kita ngobrol sebentar?
+        </button>
+      </div>
+
+      <div id="responseFeedback" class="response-feedback" hidden>
+        <p id="feedbackText"></p>
+        <a id="waLink" class="wa-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+          Kirim pesan ini lewat WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
