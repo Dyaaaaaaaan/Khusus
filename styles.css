@@ -104,6 +104,12 @@ body {
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.intro-screen[hidden],
+.page[hidden],
+.slide[hidden] {
+  display: none !important;
+}
+
 .intro-screen.is-leaving {
   opacity: 0;
   transform: translateY(-16px) scale(0.985);
