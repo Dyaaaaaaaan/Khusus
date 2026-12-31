@@ -114,16 +114,22 @@ function unlockAudioOnFirstGesture() {
 document.addEventListener("touchstart", unlockAudioOnFirstGesture, { once: true, passive: true });
 document.addEventListener("click", unlockAudioOnFirstGesture, { once: true });
 
-// Buka surat dari layar pembuka
+// Buka surat langsung saat tombol diklik
 openLetterBtn.addEventListener("click", () => {
-  introScreen.classList.add("is-leaving");
   startPlayback();
+  introScreen.hidden = true;
+  mainPage.hidden = false;
+  window.scrollTo({ top: 0, behavior: "instant" });
 
-  setTimeout(() => {
-    introScreen.hidden = true;
-    mainPage.hidden = false;
-    initScrollReveal();
-  }, 520);
+  // Pastikan bagian atas surat langsung tampil tanpa jeda
+  const reveals = document.querySelectorAll(".reveal");
+  reveals.forEach((el, index) => {
+    if (index < 3) {
+      el.classList.add("is-visible");
+    }
+  });
+
+  initScrollReveal();
 });
 
 // Tombol Play/Pause
