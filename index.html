@@ -7,13 +7,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Tekstur kertas & cahaya hangat -->
+  <!-- Tekstur kertas & animasi bunga jatuh -->
   <div class="paper-grain" aria-hidden="true"></div>
   <div class="ambient-bg" aria-hidden="true">
     <div class="glow glow-1"></div>
@@ -24,10 +24,23 @@
   <!-- Sampul Pembuka -->
   <section id="introScreen" class="intro-screen" aria-label="Pembuka surat">
     <div class="intro-card">
+      <div class="flower-emblem" aria-hidden="true">
+        <svg viewBox="0 0 64 64" width="46" height="46" fill="none">
+          <path d="M32 32C32 22 25 14 32 10C39 14 32 22 32 32Z" fill="#e6b8b0" fill-opacity="0.7" />
+          <path d="M32 32C42 32 50 25 54 32C50 39 42 32 32 32Z" fill="#dfa9a0" fill-opacity="0.7" />
+          <path d="M32 32C32 42 39 50 32 54C25 50 32 42 32 32Z" fill="#e6b8b0" fill-opacity="0.7" />
+          <path d="M32 32C22 32 14 39 10 32C14 25 22 32 32 32Z" fill="#dfa9a0" fill-opacity="0.7" />
+          <path d="M32 32C25 25 22 15 28 13C33 17 30 25 32 32Z" fill="#f0cec7" fill-opacity="0.6" />
+          <path d="M32 32C39 25 49 22 51 28C47 33 39 30 32 32Z" fill="#f0cec7" fill-opacity="0.6" />
+          <path d="M32 32C39 39 42 49 36 51C31 47 34 39 32 32Z" fill="#f0cec7" fill-opacity="0.6" />
+          <path d="M32 32C25 39 15 42 13 36C17 31 25 34 32 32Z" fill="#f0cec7" fill-opacity="0.6" />
+          <circle cx="32" cy="32" r="4.5" fill="#8b5a52" />
+        </svg>
+      </div>
       <p class="intro-to">untuk Nur</p>
-      <h1 class="intro-title">Ada sesuatu yang sudah lama ingin kusampaikan dengan tenang.</h1>
+      <h1 class="intro-title">Ada hal yang mau aku sampaikan sebentar.</h1>
       <p class="intro-note">
-        Baca pelan-pelan saja, saat harimu sedang tidak sibuk.
+        Baca pas kamu lagi santai aja ya.
       </p>
       <button id="openLetterBtn" class="open-btn" type="button">
         <span>Buka Surat</span>
@@ -86,80 +99,85 @@
 
     <article class="letter">
       <header class="letter-header reveal">
+        <div class="letter-flower" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="34" height="34" fill="none">
+            <path d="M32 32C32 22 25 14 32 10C39 14 32 22 32 32Z" fill="#e6b8b0" fill-opacity="0.75" />
+            <path d="M32 32C42 32 50 25 54 32C50 39 42 32 32 32Z" fill="#dfa9a0" fill-opacity="0.75" />
+            <path d="M32 32C32 42 39 50 32 54C25 50 32 42 32 32Z" fill="#e6b8b0" fill-opacity="0.75" />
+            <path d="M32 32C22 32 14 39 10 32C14 25 22 32 32 32Z" fill="#dfa9a0" fill-opacity="0.75" />
+            <circle cx="32" cy="32" r="4" fill="#8b5a52" />
+          </svg>
+        </div>
         <p class="salutation">Hai Nur,</p>
       </header>
 
       <div class="letter-body">
         <p class="reveal">
-          Aku nggak tahu kapan waktu yang paling tepat buat ngomongin ini langsung, jadi aku tulis di sini saja—supaya kamu bisa bacanya pelan-pelan, tanpa harus merasa terburu-buru atau terbebani.
+          Maaf kalau tiba-tiba ngirim link kayak gini. Aku cuma ngerasa ada hal yang dari dulu belum pernah aku lurusin dengan bener ke kamu, dan aku nggak mau itu terus-terusan ganjel.
         </p>
 
         <p class="reveal">
-          Kalau aku ingat lagi ke belakang, aku sadar banget dulu aku sering bikin kamu capek. Aku terjebak di pola yang sama terus-menerus: kita bertengkar, aku minta maaf, kita baikan, lalu aku ulangi lagi hal yang sama. Waktu itu aku belum cukup dewasa untuk benar-benar menjaga perasaanmu, padahal kamu sudah berusaha sabar berkali-kali.
+          Kalau aku inget-inget lagi, aku sadar banget dulu aku sering bikin kamu capek. Aku selalu ngulangin pola yang sama terus: kita berantem, aku minta maaf, kita baikan, terus nanti aku ulangin lagi kesalahan yang sama. Waktu itu aku egois dan belum bisa nahan diri, padahal kamu udah sabar banget ngadepin aku.
         </p>
 
         <p class="reveal">
-          Maaf ya, untuk semua lelah dan luka yang sempat aku titipkan di hari-harimu. Kamu nggak pernah pantas menerima perlakuan seperti itu.
+          Aku beneran minta maaf ya, Nur, buat semua capek dan sakit hati yang dulu pernah kamu rasain gara-gara sikapku.
         </p>
 
-        <div class="soft-break reveal" aria-hidden="true">✦</div>
+        <div class="soft-break reveal" aria-hidden="true">✿</div>
 
         <p class="reveal">
-          Setelah semua yang terjadi, banyak hal yang pelan-pelan aku benahi dari diriku sendiri. Sekarang aku jauh lebih menghargai hidup, lebih tenang melihat banyak hal, dan nggak lagi gegabah seperti dulu. Aku juga bersyukur sekarang dikelilingi teman-teman yang baik dan selalu ada buat mendukungku—yang sering mengingatkanku untuk terus jadi orang yang lebih baik setiap harinya.
-        </p>
-
-        <p class="reveal">
-          Aku cerita ini bukan untuk pamer atau minta pengakuan, tapi supaya kamu tahu bahwa semua pelajaran dari kita dulu nggak pernah sia-sia. Kamu pernah jadi bagian berharga yang ikut membentuk diriku hari ini.
+          Sekarang aku udah banyak berubah. Pelan-pelan aku belajar buat lebih menghargai hidup dan nggak gegabah lagi kayak dulu. Aku juga bersyukur sekarang banyak temen-temen baik di sekitarku yang selalu support dan ngingetin aku buat terus jadi orang yang lebih baik.
         </p>
 
         <p class="reveal">
-          Lagu ini selalu mengingatkanku pada ketenangan—hal yang dulu gagal aku jaga saat bersamamu. Aku nggak menuntut balasan apa-apa dari tulisan ini. Aku cuma ingin meluruskan semuanya dengan baik, dan mendoakan hal-hal paling hangat untuk hidupmu ke depan.
+          Aku cerita ini bukan buat maksa apa-apa kok. Aku cuma pengen kamu tahu yang sebenernya, pengen minta maaf dengan tulus, dan pengen liat kamu bahagia terus ke depannya. Makasih ya pernah ada dan pernah sabar sama aku dulu.
         </p>
 
         <p class="reveal">
-          Jaga diri baik-baik ya. Terima kasih pernah hadir dan memberi warna yang nggak pernah benar-benar hilang.
+          Jaga kesehatan baik-baik ya, Nur.
         </p>
       </div>
 
       <footer class="letter-footer reveal">
-        <p class="closing">Selalu mendoakan yang baik untukmu,</p>
-        <p class="signature">Dari aku, yang selalu mendoakanmu.</p>
+        <p class="closing">Selalu doain yang terbaik buat kamu,</p>
+        <p class="signature">Dari aku.</p>
       </footer>
     </article>
 
-    <!-- Pilihan Respons Lembut -->
+    <!-- Pilihan Respons -->
     <section class="response-card reveal" aria-label="Pilihan respons">
       <p class="response-prompt">
-        Nggak ada keharusan untuk membalas. Tapi kalau kamu ingin meninggalkan tanda:
+        Nggak harus dibales kok, tapi kalau kamu mau kasih tanda udah baca:
       </p>
       <div class="response-actions">
         <button
           class="resp-btn"
           type="button"
-          data-reply="Aku sudah baca semuanya. Terima kasih sudah mau jujur dan berubah jadi lebih baik."
+          data-reply="Udah aku baca ya, makasih udah mau jujur."
         >
-          Aku sudah baca, terima kasih
+          Udah aku baca, makasih ya
         </button>
         <button
           class="resp-btn"
           type="button"
-          data-reply="Aku sudah baca, tapi aku masih butuh waktu untuk sendiri dulu."
+          data-reply="Udah aku baca, tapi aku butuh waktu dulu ya."
         >
-          Aku masih butuh waktu
+          Aku butuh waktu dulu
         </button>
         <button
           class="resp-btn"
           type="button"
-          data-reply="Aku sudah baca. Kalau kamu senggang, boleh kita ngobrol sebentar?"
+          data-reply="Udah aku baca. Kapan-kapan kita ngobrol sebentar ya."
         >
-          Boleh kita ngobrol sebentar?
+          Nanti kita ngobrol ya
         </button>
       </div>
 
       <div id="responseFeedback" class="response-feedback" hidden>
         <p id="feedbackText"></p>
         <a id="waLink" class="wa-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
-          Kirim pesan ini lewat WhatsApp
+          Kirim lewat WhatsApp
         </a>
       </div>
     </section>

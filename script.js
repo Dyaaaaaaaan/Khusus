@@ -178,7 +178,7 @@ function initScrollReveal() {
   });
 }
 
-// Partikel cahaya hangat di latar belakang
+// Animasi bunga & kelopak jatuh lembut di latar belakang
 (function initParticles() {
   const canvas = document.getElementById("particlesCanvas");
   if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -186,8 +186,14 @@ function initScrollReveal() {
   const ctx = canvas.getContext("2d");
   let width = 0;
   let height = 0;
-  const count = 26;
-  const dots = [];
+  const count = 24;
+  const items = [];
+  const colors = [
+    "rgba(230, 174, 166, 0.55)",
+    "rgba(214, 152, 144, 0.45)",
+    "rgba(242, 206, 198, 0.6)",
+    "rgba(205, 164, 148, 0.45)"
+  ];
 
   function resize() {
     width = canvas.width = window.innerWidth;
@@ -198,32 +204,81 @@ function initScrollReveal() {
   window.addEventListener("resize", resize);
 
   for (let i = 0; i < count; i++) {
-    dots.push({
+    items.push({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: 1 + Math.random() * 2.2,
-      vx: (Math.random() - 0.5) * 0.22,
-      vy: -0.14 - Math.random() * 0.28,
-      alpha: 0.14 + Math.random() * 0.28,
+      size: 4.5 + Math.random() * 5.5,
+      speedY: 0.35 + Math.random() * 0.55,
+      swayAmp: 0.4 + Math.random() * 0.7,
+      swayFreq: 0.012 + Math.random() * 0.015,
+      phase: Math.random() * Math.PI * 2,
+      rot: Math.random() * Math.PI * 2,
+      rotSpeed: (Math.random() - 0.5) * 0.02,
+      isFlower: i % 3 === 0,
+      color: colors[i % colors.length],
     });
+  }
+
+  function drawPetal(item) {
+    ctx.save();
+    ctx.translate(item.x, item.y);
+    ctx.rotate(item.rot);
+    ctx.fillStyle = item.color;
+
+    if (item.isFlower) {
+      // Bunga kecil 5 kelopak
+      for (let p = 0; p < 5; p++) {
+        ctx.rotate((Math.PI * 2) / 5);
+        ctx.beginPath();
+        ctx.ellipse(0, -item.size * 0.65, item.size * 0.36, item.size * 0.6, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(0, 0, item.size * 0.24, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(139, 90, 82, 0.55)";
+      ctx.fill();
+    } else {
+      // Kelopak bunga tunggal yang melayang
+      ctx.beginPath();
+      ctx.moveTo(0, -item.size);
+      ctx.bezierCurveTo(
+        item.size * 0.85,
+        -item.size * 0.35,
+        item.size * 0.7,
+        item.size * 0.8,
+        0,
+        item.size
+      );
+      ctx.bezierCurveTo(
+        -item.size * 0.7,
+        item.size * 0.8,
+        -item.size * 0.85,
+        -item.size * 0.35,
+        0,
+        -item.size
+      );
+      ctx.fill();
+    }
+
+    ctx.restore();
   }
 
   function tick() {
     ctx.clearRect(0, 0, width, height);
-    for (const d of dots) {
-      d.x += d.vx;
-      d.y += d.vy;
-      if (d.y < -10) {
-        d.y = height + 10;
-        d.x = Math.random() * width;
-      }
-      if (d.x < -10) d.x = width + 10;
-      if (d.x > width + 10) d.x = -10;
+    for (const item of items) {
+      item.phase += item.swayFreq;
+      item.x += Math.sin(item.phase) * item.swayAmp;
+      item.y += item.speedY;
+      item.rot += item.rotSpeed;
 
-      ctx.beginPath();
-      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(139, 90, 82, ${d.alpha})`;
-      ctx.fill();
+      if (item.y > height + 20) {
+        item.y = -20;
+        item.x = Math.random() * width;
+      }
+      if (item.x < -20) item.x = width + 20;
+      if (item.x > width + 20) item.x = -20;
+
+      drawPetal(item);
     }
     requestAnimationFrame(tick);
   }

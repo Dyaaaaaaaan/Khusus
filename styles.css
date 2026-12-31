@@ -138,6 +138,28 @@ body {
   }
 }
 
+.flower-emblem {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+  animation: flowerFloat 4.5s ease-in-out infinite;
+}
+
+.flower-emblem svg {
+  filter: drop-shadow(0 6px 14px rgba(139, 90, 82, 0.16));
+}
+
+@keyframes flowerFloat {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) rotate(6deg) scale(1.04);
+  }
+}
+
 .intro-to {
   margin: 0 0 12px;
   font-family: "Cormorant Garamond", Georgia, serif;
@@ -364,6 +386,28 @@ body {
   border-radius: 22px;
   padding: 46px 40px;
   box-shadow: var(--shadow);
+}
+
+.letter-header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.letter-flower {
+  animation: flowerSway 5.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@keyframes flowerSway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
 }
 
 .salutation {
