@@ -49,7 +49,7 @@
     </div>
   </section>
 
-  <!-- Isi Surat -->
+  <!-- Halaman Utama (Pas 1 Layar, Tanpa Scroll) -->
   <main id="mainPage" class="page" hidden>
     <!-- Pemutar Musik Minimalis -->
     <section class="music-bar" aria-label="Pemutar lagu">
@@ -97,9 +97,10 @@
       ></iframe>
     </div>
 
-    <article class="letter">
+    <!-- Kartu Surat Multi-Halaman (Tanpa Scroll) -->
+    <article class="letter" aria-label="Isi surat">
       <div class="floral-corner floral-tr" aria-hidden="true">
-        <svg viewBox="0 0 80 80" width="68" height="68" fill="none">
+        <svg viewBox="0 0 80 80" width="64" height="64" fill="none">
           <path d="M58 22C58 14 53 8 58 5C63 8 58 14 58 22Z" fill="#e6b8b0" fill-opacity="0.65"/>
           <path d="M58 22C66 22 72 17 75 22C72 27 66 22 58 22Z" fill="#dfa9a0" fill-opacity="0.65"/>
           <path d="M58 22C58 30 63 36 58 39C53 36 58 30 58 22Z" fill="#e6b8b0" fill-opacity="0.65"/>
@@ -113,49 +114,8 @@
         </svg>
       </div>
 
-      <header class="letter-header reveal">
-        <div class="letter-flower" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="34" height="34" fill="none">
-            <path d="M32 32C32 22 25 14 32 10C39 14 32 22 32 32Z" fill="#e6b8b0" fill-opacity="0.75" />
-            <path d="M32 32C42 32 50 25 54 32C50 39 42 32 32 32Z" fill="#dfa9a0" fill-opacity="0.75" />
-            <path d="M32 32C32 42 39 50 32 54C25 50 32 42 32 32Z" fill="#e6b8b0" fill-opacity="0.75" />
-            <path d="M32 32C22 32 14 39 10 32C14 25 22 32 32 32Z" fill="#dfa9a0" fill-opacity="0.75" />
-            <circle cx="32" cy="32" r="4" fill="#8b5a52" />
-          </svg>
-        </div>
-        <p class="salutation">Hai Nur,</p>
-      </header>
-
-      <div class="letter-body">
-        <p class="reveal">
-          Maaf kalau tiba-tiba ngirim link kayak gini. Aku cuma ngerasa ada hal yang dari dulu belum pernah aku lurusin dengan bener ke kamu, dan aku nggak mau itu terus-terusan ganjel.
-        </p>
-
-        <p class="reveal">
-          Kalau aku inget-inget lagi, aku sadar banget dulu aku sering bikin kamu capek. Aku selalu ngulangin pola yang sama terus: kita berantem, aku minta maaf, kita baikan, terus nanti aku ulangin lagi kesalahan yang sama. Waktu itu aku egois dan belum bisa nahan diri, padahal kamu udah sabar banget ngadepin aku.
-        </p>
-
-        <p class="reveal">
-          Aku beneran minta maaf ya, Nur, buat semua capek dan sakit hati yang dulu pernah kamu rasain gara-gara sikapku.
-        </p>
-
-        <div class="soft-break reveal" aria-hidden="true">✿ &nbsp; ❀ &nbsp; ✿</div>
-
-        <p class="reveal">
-          Sekarang aku udah banyak berubah. Pelan-pelan aku belajar buat lebih menghargai hidup dan nggak gegabah lagi kayak dulu. Aku juga bersyukur sekarang banyak temen-temen baik di sekitarku yang selalu support dan ngingetin aku buat terus jadi orang yang lebih baik.
-        </p>
-
-        <p class="reveal">
-          Aku cerita ini bukan buat maksa apa-apa kok. Aku cuma pengen kamu tahu yang sebenernya, pengen minta maaf dengan tulus, dan pengen liat kamu bahagia terus ke depannya. Makasih ya pernah ada dan pernah sabar sama aku dulu.
-        </p>
-
-        <p class="reveal">
-          Oh iya, sebentar lagi ganti tahun. Happy New Year ya, Nur. Semoga di tahun yang baru nanti hari-harimu jauh lebih ringan, lebih tenang, dan penuh sama hal-hal baik yang bikin kamu senyum. Jaga kesehatan baik-baik ya.
-        </p>
-      </div>
-
       <div class="floral-corner floral-bl" aria-hidden="true">
-        <svg viewBox="0 0 80 80" width="60" height="60" fill="none">
+        <svg viewBox="0 0 80 80" width="56" height="56" fill="none">
           <path d="M24 56C24 48 19 42 24 39C29 42 24 48 24 56Z" fill="#e6b8b0" fill-opacity="0.6"/>
           <path d="M24 56C32 56 38 51 41 56C38 61 32 56 24 56Z" fill="#dfa9a0" fill-opacity="0.6"/>
           <path d="M24 56C24 64 29 70 24 73C19 70 24 64 24 56Z" fill="#e6b8b0" fill-opacity="0.6"/>
@@ -164,48 +124,108 @@
         </svg>
       </div>
 
-      <footer class="letter-footer reveal">
-        <p class="closing">Selalu doain yang terbaik buat kamu,</p>
-        <p class="signature">Dari aku.</p>
-      </footer>
+      <!-- Slide 1 -->
+      <section class="slide is-active" data-slide="0">
+        <div class="letter-header">
+          <div class="letter-flower" aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="32" height="32" fill="none">
+              <path d="M32 32C32 22 25 14 32 10C39 14 32 22 32 32Z" fill="#e6b8b0" fill-opacity="0.75" />
+              <path d="M32 32C42 32 50 25 54 32C50 39 42 32 32 32Z" fill="#dfa9a0" fill-opacity="0.75" />
+              <path d="M32 32C32 42 39 50 32 54C25 50 32 42 32 32Z" fill="#e6b8b0" fill-opacity="0.75" />
+              <path d="M32 32C22 32 14 39 10 32C14 25 22 32 32 32Z" fill="#dfa9a0" fill-opacity="0.75" />
+              <circle cx="32" cy="32" r="4" fill="#8b5a52" />
+            </svg>
+          </div>
+          <p class="salutation">Hai Nur,</p>
+        </div>
+        <p>
+          Maaf kalau tiba-tiba ngirim link kayak gini. Aku cuma ngerasa ada hal yang dari dulu belum pernah aku lurusin dengan bener ke kamu, dan aku nggak mau itu terus-terusan ganjel.
+        </p>
+        <p>
+          Kalau aku inget-inget lagi, aku sadar banget dulu aku sering bikin kamu capek. Aku selalu ngulangin pola yang sama terus: kita berantem, aku minta maaf, kita baikan, terus nanti aku ulangin lagi kesalahan yang sama.
+        </p>
+      </section>
+
+      <!-- Slide 2 -->
+      <section class="slide" data-slide="1" hidden>
+        <p>
+          Waktu itu aku egois dan belum bisa nahan diri, padahal kamu udah sabar banget ngadepin aku. Aku beneran minta maaf ya, Nur, buat semua capek dan sakit hati yang dulu pernah kamu rasain gara-gara sikapku.
+        </p>
+        <div class="soft-break" aria-hidden="true">✿ &nbsp; ❀ &nbsp; ✿</div>
+        <p>
+          Sekarang aku udah banyak berubah. Pelan-pelan aku belajar buat lebih menghargai hidup dan nggak gegabah lagi kayak dulu. Aku juga bersyukur sekarang banyak temen-temen baik di sekitarku yang selalu support dan ngingetin aku buat terus jadi orang yang lebih baik.
+        </p>
+      </section>
+
+      <!-- Slide 3 -->
+      <section class="slide" data-slide="2" hidden>
+        <p>
+          Aku cerita ini bukan buat maksa apa-apa kok. Aku cuma pengen kamu tahu yang sebenernya, pengen minta maaf dengan tulus, dan pengen liat kamu bahagia terus ke depannya. Makasih ya pernah ada dan pernah sabar sama aku dulu.
+        </p>
+        <p>
+          Oh iya, sebentar lagi ganti tahun. <strong>Happy New Year ya, Nur.</strong> Semoga di tahun yang baru nanti hari-harimu jauh lebih ringan, lebih tenang, dan penuh sama hal-hal baik yang bikin kamu senyum.
+        </p>
+        <div class="letter-footer">
+          <p class="closing">Selalu doain yang terbaik buat kamu,</p>
+          <p class="signature">Dari aku.</p>
+        </div>
+      </section>
+
+      <!-- Slide 4 -->
+      <section class="slide" data-slide="3" hidden>
+        <p class="response-prompt">
+          Nggak harus dibales kok, tapi kalau kamu mau kasih tanda udah baca:
+        </p>
+        <div class="response-actions">
+          <button
+            class="resp-btn"
+            type="button"
+            data-reply="Udah aku baca ya, makasih udah mau jujur."
+          >
+            Udah aku baca, makasih ya
+          </button>
+          <button
+            class="resp-btn"
+            type="button"
+            data-reply="Udah aku baca, tapi aku butuh waktu dulu ya."
+          >
+            Aku butuh waktu dulu
+          </button>
+          <button
+            class="resp-btn"
+            type="button"
+            data-reply="Udah aku baca. Kapan-kapan kita ngobrol sebentar ya."
+          >
+            Nanti kita ngobrol ya
+          </button>
+        </div>
+
+        <div id="responseFeedback" class="response-feedback" hidden>
+          <p id="feedbackText"></p>
+          <a id="waLink" class="wa-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            Kirim lewat WhatsApp
+          </a>
+        </div>
+      </section>
+
+      <!-- Navigasi Antar Bagian -->
+      <nav class="slide-nav" aria-label="Navigasi surat">
+        <button id="prevSlideBtn" class="nav-btn" type="button" disabled>
+          ← Kembali
+        </button>
+
+        <div class="slide-dots" id="slideDots" aria-hidden="true">
+          <span class="dot is-active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+
+        <button id="nextSlideBtn" class="nav-btn nav-btn-primary" type="button">
+          Lanjut →
+        </button>
+      </nav>
     </article>
-
-    <!-- Pilihan Respons -->
-    <section class="response-card reveal" aria-label="Pilihan respons">
-      <p class="response-prompt">
-        Nggak harus dibales kok, tapi kalau kamu mau kasih tanda udah baca:
-      </p>
-      <div class="response-actions">
-        <button
-          class="resp-btn"
-          type="button"
-          data-reply="Udah aku baca ya, makasih udah mau jujur."
-        >
-          Udah aku baca, makasih ya
-        </button>
-        <button
-          class="resp-btn"
-          type="button"
-          data-reply="Udah aku baca, tapi aku butuh waktu dulu ya."
-        >
-          Aku butuh waktu dulu
-        </button>
-        <button
-          class="resp-btn"
-          type="button"
-          data-reply="Udah aku baca. Kapan-kapan kita ngobrol sebentar ya."
-        >
-          Nanti kita ngobrol ya
-        </button>
-      </div>
-
-      <div id="responseFeedback" class="response-feedback" hidden>
-        <p id="feedbackText"></p>
-        <a id="waLink" class="wa-link" href="#" target="_blank" rel="noopener noreferrer" hidden>
-          Kirim lewat WhatsApp
-        </a>
-      </div>
-    </section>
   </main>
 
   <script src="script.js"></script>

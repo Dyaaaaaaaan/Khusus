@@ -114,21 +114,42 @@ function unlockAudioOnFirstGesture() {
 document.addEventListener("touchstart", unlockAudioOnFirstGesture, { once: true, passive: true });
 document.addEventListener("click", unlockAudioOnFirstGesture, { once: true });
 
-// Buka surat langsung saat tombol diklik tanpa perlu scroll
+// Buka surat langsung ke halaman 1 tanpa perlu scroll
 openLetterBtn.addEventListener("click", () => {
   startPlayback();
   introScreen.hidden = true;
   mainPage.hidden = false;
-  window.scrollTo(0, 0);
-  document.documentElement.scrollTop = 0;
+  showSlide(0);
+});
 
-  // Tampilkan semua bagian surat secara bertahap otomatis tanpa menunggu scroll
-  const reveals = document.querySelectorAll(".reveal");
-  reveals.forEach((el, index) => {
-    setTimeout(() => {
-      el.classList.add("is-visible");
-    }, index * 110);
+// Navigasi Slide Surat (Anti-Scroll)
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll("#slideDots .dot");
+const prevSlideBtn = document.getElementById("prevSlideBtn");
+const nextSlideBtn = document.getElementById("nextSlideBtn");
+let currentSlide = 0;
+
+function showSlide(index) {
+  currentSlide = Math.max(0, Math.min(index, slides.length - 1));
+
+  slides.forEach((s, i) => {
+    s.hidden = i !== currentSlide;
   });
+
+  dots.forEach((d, i) => {
+    d.classList.toggle("is-active", i === currentSlide);
+  });
+
+  prevSlideBtn.disabled = currentSlide === 0;
+  nextSlideBtn.style.visibility = currentSlide === slides.length - 1 ? "hidden" : "visible";
+}
+
+prevSlideBtn.addEventListener("click", () => {
+  showSlide(currentSlide - 1);
+});
+
+nextSlideBtn.addEventListener("click", () => {
+  showSlide(currentSlide + 1);
 });
 
 // Tombol Play/Pause
