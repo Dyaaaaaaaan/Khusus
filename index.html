@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Untuk Nur</title>
+  <title>Untuk Nur — Gryffindor Edition</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Tekstur kertas & animasi bunga jatuh -->
+  <!-- Latar Hogwarts Gryffindor: bara lilin emas & kelopak bunga merah-emas -->
   <div class="paper-grain" aria-hidden="true"></div>
   <div class="ambient-bg" aria-hidden="true">
     <div class="glow glow-1"></div>
@@ -22,26 +22,20 @@
     <canvas id="particlesCanvas"></canvas>
   </div>
 
-  <!-- Sampul Pembuka (Amplop Segel Lilin) -->
+  <!-- Sampul Surat Ala Hogwarts (Segel Lilin Gryffindor) -->
   <section id="introScreen" class="intro-screen" aria-label="Pembuka surat">
     <div class="intro-card">
       <div class="envelope-flap" aria-hidden="true"></div>
+      <div class="parchment-border" aria-hidden="true"></div>
 
       <div class="wax-seal" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="44" height="44" fill="none">
-          <path d="M32 32C32 22 25 14 32 10C39 14 32 22 32 32Z" fill="#fff4f1" fill-opacity="0.92" />
-          <path d="M32 32C42 32 50 25 54 32C50 39 42 32 32 32Z" fill="#f7dfd9" fill-opacity="0.92" />
-          <path d="M32 32C32 42 39 50 32 54C25 50 32 42 32 32Z" fill="#fff4f1" fill-opacity="0.92" />
-          <path d="M32 32C22 32 14 39 10 32C14 25 22 32 32 32Z" fill="#f7dfd9" fill-opacity="0.92" />
-          <circle cx="32" cy="32" r="5" fill="#8b5a52" />
-          <circle cx="32" cy="32" r="2.2" fill="#f9e6c8" />
-        </svg>
+        <span class="seal-letter">N</span>
       </div>
 
       <p class="intro-to">untuk Nur</p>
-      <h1 class="intro-title">Ada hal yang mau aku sampaikan sebentar.</h1>
+      <h1 class="intro-title">Ada sepucuk surat yang mau aku sampaikan sebentar.</h1>
       <p class="intro-note">
-        Baca pas kamu lagi santai aja ya.
+        Baca pelan-pelan pas kamu lagi santai ya.
       </p>
       <button id="openLetterBtn" class="open-btn" type="button">
         <span>Buka Surat</span>
@@ -52,7 +46,7 @@
 
   <!-- Halaman Utama (Pas 1 Layar, Tanpa Scroll) -->
   <main id="mainPage" class="page" hidden>
-    <!-- Pemutar Musik Minimalis -->
+    <!-- Pemutar Musik Gryffindor Gold -->
     <section class="music-bar" aria-label="Pemutar lagu">
       <button
         id="playBtn"
@@ -99,39 +93,41 @@
       ></iframe>
     </div>
 
-    <!-- Kartu Surat Multi-Halaman (Tanpa Scroll) -->
+    <!-- Kartu Perkamen Gryffindor (Tanpa Scroll) -->
     <article class="letter" aria-label="Isi surat">
-      <!-- Garis progres baca halus -->
+      <div class="parchment-border" aria-hidden="true"></div>
+
+      <!-- Garis progres baca emas -->
       <div class="progress-track" aria-hidden="true">
         <div class="progress-fill" id="progressFill"></div>
       </div>
 
-      <!-- Ornamen Bunga Sudut -->
+      <!-- Ornamen Bunga Merah & Emas di Sudut -->
       <div class="floral-corner floral-tr" aria-hidden="true">
         <svg viewBox="0 0 90 90" width="76" height="76" fill="none">
-          <path d="M62 24C68 18 76 19 78 24C74 28 67 27 62 24Z" fill="#9fb09e" fill-opacity="0.45"/>
-          <path d="M58 26C54 18 56 10 61 9C64 14 61 21 58 26Z" fill="#9fb09e" fill-opacity="0.45"/>
-          <path d="M60 24C60 15 54 9 60 6C66 9 60 15 60 24Z" fill="#e6b8b0" fill-opacity="0.72"/>
-          <path d="M60 24C69 24 75 18 78 24C75 30 69 24 60 24Z" fill="#dfa9a0" fill-opacity="0.72"/>
-          <path d="M60 24C60 33 66 39 60 42C54 39 60 33 60 24Z" fill="#e6b8b0" fill-opacity="0.72"/>
-          <path d="M60 24C51 24 45 30 42 24C45 18 51 24 60 24Z" fill="#dfa9a0" fill-opacity="0.72"/>
-          <circle cx="60" cy="24" r="3.8" fill="#8b5a52" fill-opacity="0.75"/>
-          <path d="M36 16C36 11 33 7 36 5C39 7 36 11 36 16Z" fill="#f0cec7" fill-opacity="0.75"/>
-          <path d="M36 16C41 16 45 13 47 16C45 19 41 16 36 16Z" fill="#e6b8b0" fill-opacity="0.75"/>
-          <path d="M36 16C36 21 39 25 36 27C33 25 36 21 36 16Z" fill="#f0cec7" fill-opacity="0.75"/>
-          <path d="M36 16C31 16 27 19 25 16C27 13 31 16 36 16Z" fill="#e6b8b0" fill-opacity="0.75"/>
-          <circle cx="36" cy="16" r="2.2" fill="#8b5a52" fill-opacity="0.7"/>
+          <path d="M62 24C68 18 76 19 78 24C74 28 67 27 62 24Z" fill="#d3a625" fill-opacity="0.45"/>
+          <path d="M58 26C54 18 56 10 61 9C64 14 61 21 58 26Z" fill="#d3a625" fill-opacity="0.45"/>
+          <path d="M60 24C60 15 54 9 60 6C66 9 60 15 60 24Z" fill="#9c2424" fill-opacity="0.72"/>
+          <path d="M60 24C69 24 75 18 78 24C75 30 69 24 60 24Z" fill="#740001" fill-opacity="0.72"/>
+          <path d="M60 24C60 33 66 39 60 42C54 39 60 33 60 24Z" fill="#9c2424" fill-opacity="0.72"/>
+          <path d="M60 24C51 24 45 30 42 24C45 18 51 24 60 24Z" fill="#740001" fill-opacity="0.72"/>
+          <circle cx="60" cy="24" r="3.8" fill="#d3a625" fill-opacity="0.95"/>
+          <path d="M36 16C36 11 33 7 36 5C39 7 36 11 36 16Z" fill="#b84a45" fill-opacity="0.7"/>
+          <path d="M36 16C41 16 45 13 47 16C45 19 41 16 36 16Z" fill="#9c2424" fill-opacity="0.7"/>
+          <path d="M36 16C36 21 39 25 36 27C33 25 36 21 36 16Z" fill="#b84a45" fill-opacity="0.7"/>
+          <path d="M36 16C31 16 27 19 25 16C27 13 31 16 36 16Z" fill="#9c2424" fill-opacity="0.7"/>
+          <circle cx="36" cy="16" r="2.2" fill="#d3a625" fill-opacity="0.9"/>
         </svg>
       </div>
 
       <div class="floral-corner floral-bl" aria-hidden="true">
         <svg viewBox="0 0 90 90" width="66" height="66" fill="none">
-          <path d="M24 62C17 58 14 50 18 47C22 50 24 56 24 62Z" fill="#9fb09e" fill-opacity="0.42"/>
-          <path d="M26 62C26 53 20 47 26 44C32 47 26 53 26 62Z" fill="#e6b8b0" fill-opacity="0.68"/>
-          <path d="M26 62C35 62 41 56 44 62C41 68 35 62 26 62Z" fill="#dfa9a0" fill-opacity="0.68"/>
-          <path d="M26 62C26 71 32 77 26 80C20 77 26 71 26 62Z" fill="#e6b8b0" fill-opacity="0.68"/>
-          <path d="M26 62C17 62 11 68 8 62C11 56 17 62 26 62Z" fill="#dfa9a0" fill-opacity="0.68"/>
-          <circle cx="26" cy="62" r="3.2" fill="#8b5a52" fill-opacity="0.72"/>
+          <path d="M24 62C17 58 14 50 18 47C22 50 24 56 24 62Z" fill="#d3a625" fill-opacity="0.45"/>
+          <path d="M26 62C26 53 20 47 26 44C32 47 26 53 26 62Z" fill="#9c2424" fill-opacity="0.7"/>
+          <path d="M26 62C35 62 41 56 44 62C41 68 35 62 26 62Z" fill="#740001" fill-opacity="0.7"/>
+          <path d="M26 62C26 71 32 77 26 80C20 77 26 71 26 62Z" fill="#9c2424" fill-opacity="0.7"/>
+          <path d="M26 62C17 62 11 68 8 62C11 56 17 62 26 62Z" fill="#740001" fill-opacity="0.7"/>
+          <circle cx="26" cy="62" r="3.2" fill="#d3a625" fill-opacity="0.95"/>
         </svg>
       </div>
 
@@ -139,12 +135,12 @@
       <section class="slide" data-slide="0">
         <div class="letter-header">
           <div class="letter-flower" aria-hidden="true">
-            <svg viewBox="0 0 64 64" width="34" height="34" fill="none">
-              <path d="M32 32C32 22 25 14 32 10C39 14 32 22 32 32Z" fill="#e6b8b0" fill-opacity="0.8" />
-              <path d="M32 32C42 32 50 25 54 32C50 39 42 32 32 32Z" fill="#dfa9a0" fill-opacity="0.8" />
-              <path d="M32 32C32 42 39 50 32 54C25 50 32 42 32 32Z" fill="#e6b8b0" fill-opacity="0.8" />
-              <path d="M32 32C22 32 14 39 10 32C14 25 22 32 32 32Z" fill="#dfa9a0" fill-opacity="0.8" />
-              <circle cx="32" cy="32" r="4" fill="#8b5a52" />
+            <svg viewBox="0 0 64 64" width="32" height="32" fill="none">
+              <path d="M32 32C32 22 25 14 32 10C39 14 32 22 32 32Z" fill="#9c2424" fill-opacity="0.82" />
+              <path d="M32 32C42 32 50 25 54 32C50 39 42 32 32 32Z" fill="#740001" fill-opacity="0.82" />
+              <path d="M32 32C32 42 39 50 32 54C25 50 32 42 32 32Z" fill="#9c2424" fill-opacity="0.82" />
+              <path d="M32 32C22 32 14 39 10 32C14 25 22 32 32 32Z" fill="#740001" fill-opacity="0.82" />
+              <circle cx="32" cy="32" r="4.2" fill="#d3a625" />
             </svg>
           </div>
           <p class="salutation">Hai Nur,</p>
@@ -162,7 +158,7 @@
         <p>
           Waktu itu aku egois dan belum bisa nahan diri, padahal kamu udah sabar banget ngadepin aku. Aku beneran minta maaf ya, Nur, buat semua capek dan sakit hati yang dulu pernah kamu rasain gara-gara sikapku.
         </p>
-        <div class="soft-break" aria-hidden="true">✿ &nbsp; ❀ &nbsp; ✿</div>
+        <div class="soft-break" aria-hidden="true">✦ &nbsp; ❀ &nbsp; ✦</div>
         <p>
           Sekarang aku udah banyak berubah. Pelan-pelan aku belajar buat lebih menghargai hidup dan nggak gegabah lagi kayak dulu. Aku juga bersyukur sekarang banyak temen-temen baik di sekitarku yang selalu support dan ngingetin aku buat terus jadi orang yang lebih baik.
         </p>

@@ -215,11 +215,11 @@ document.addEventListener("click", (e) => {
   bloom.style.left = `${e.clientX}px`;
   bloom.style.top = `${e.clientY}px`;
   bloom.innerHTML = `<svg viewBox="0 0 32 32" width="24" height="24" fill="none">
-    <path d="M16 16C16 10 12 6 16 4C20 6 16 10 16 16Z" fill="#e6b8b0"/>
-    <path d="M16 16C22 16 26 12 28 16C26 20 22 16 16 16Z" fill="#dfa9a0"/>
-    <path d="M16 16C16 22 20 26 16 28C12 26 16 22 16 16Z" fill="#e6b8b0"/>
-    <path d="M16 16C10 16 6 20 4 16C6 12 10 16 16 16Z" fill="#dfa9a0"/>
-    <circle cx="16" cy="16" r="2.2" fill="#8b5a52"/>
+    <path d="M16 16C16 10 12 6 16 4C20 6 16 10 16 16Z" fill="#9c2424"/>
+    <path d="M16 16C22 16 26 12 28 16C26 20 22 16 16 16Z" fill="#740001"/>
+    <path d="M16 16C16 22 20 26 16 28C12 26 16 22 16 16Z" fill="#9c2424"/>
+    <path d="M16 16C10 16 6 20 4 16C6 12 10 16 16 16Z" fill="#740001"/>
+    <circle cx="16" cy="16" r="2.6" fill="#d3a625"/>
   </svg>`;
   document.body.appendChild(bloom);
   setTimeout(() => bloom.remove(), 900);
@@ -233,13 +233,13 @@ document.addEventListener("click", (e) => {
   const ctx = canvas.getContext("2d");
   let width = 0;
   let height = 0;
-  const count = 42;
+  const count = 46;
   const items = [];
   const colors = [
-    "rgba(230, 174, 166, 0.65)",
-    "rgba(214, 152, 144, 0.52)",
-    "rgba(242, 206, 198, 0.7)",
-    "rgba(205, 164, 148, 0.52)"
+    "rgba(184, 46, 46, 0.55)",
+    "rgba(211, 166, 37, 0.55)",
+    "rgba(148, 27, 30, 0.5)",
+    "rgba(243, 210, 122, 0.5)"
   ];
 
   function resize() {
@@ -280,8 +280,8 @@ document.addEventListener("click", (e) => {
         ctx.fill();
       }
       ctx.beginPath();
-      ctx.arc(0, 0, item.size * 0.24, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(139, 90, 82, 0.55)";
+      ctx.arc(0, 0, item.size * 0.26, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(243, 210, 122, 0.9)";
       ctx.fill();
     } else {
       ctx.beginPath();
