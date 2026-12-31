@@ -114,22 +114,21 @@ function unlockAudioOnFirstGesture() {
 document.addEventListener("touchstart", unlockAudioOnFirstGesture, { once: true, passive: true });
 document.addEventListener("click", unlockAudioOnFirstGesture, { once: true });
 
-// Buka surat langsung saat tombol diklik
+// Buka surat langsung saat tombol diklik tanpa perlu scroll
 openLetterBtn.addEventListener("click", () => {
   startPlayback();
   introScreen.hidden = true;
   mainPage.hidden = false;
-  window.scrollTo({ top: 0, behavior: "instant" });
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
 
-  // Pastikan bagian atas surat langsung tampil tanpa jeda
+  // Tampilkan semua bagian surat secara bertahap otomatis tanpa menunggu scroll
   const reveals = document.querySelectorAll(".reveal");
   reveals.forEach((el, index) => {
-    if (index < 3) {
+    setTimeout(() => {
       el.classList.add("is-visible");
-    }
+    }, index * 110);
   });
-
-  initScrollReveal();
 });
 
 // Tombol Play/Pause
@@ -186,13 +185,13 @@ function initScrollReveal() {
   const ctx = canvas.getContext("2d");
   let width = 0;
   let height = 0;
-  const count = 24;
+  const count = 42;
   const items = [];
   const colors = [
-    "rgba(230, 174, 166, 0.55)",
-    "rgba(214, 152, 144, 0.45)",
-    "rgba(242, 206, 198, 0.6)",
-    "rgba(205, 164, 148, 0.45)"
+    "rgba(230, 174, 166, 0.65)",
+    "rgba(214, 152, 144, 0.52)",
+    "rgba(242, 206, 198, 0.7)",
+    "rgba(205, 164, 148, 0.52)"
   ];
 
   function resize() {
@@ -214,7 +213,7 @@ function initScrollReveal() {
       phase: Math.random() * Math.PI * 2,
       rot: Math.random() * Math.PI * 2,
       rotSpeed: (Math.random() - 0.5) * 0.02,
-      isFlower: i % 3 === 0,
+      isFlower: i % 2 === 0,
       color: colors[i % colors.length],
     });
   }
