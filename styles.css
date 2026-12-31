@@ -442,22 +442,43 @@ body {
   color: rgba(253, 244, 220, 0.72);
 }
 
+.bar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
 .source-btn {
   border: 1px solid rgba(211, 166, 37, 0.5);
   background: rgba(116, 0, 1, 0.6);
   color: #f3d27a;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
-  padding: 6px 12px;
+  padding: 6px 11px;
   border-radius: 999px;
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, transform 0.15s ease;
 }
 
 .source-btn:hover {
   background: rgba(148, 27, 30, 0.8);
+}
+
+.source-btn:active {
+  transform: scale(0.95);
+}
+
+.bloom-btn {
+  background: rgba(211, 166, 37, 0.18);
+  border-color: rgba(211, 166, 37, 0.65);
+  color: #f8de8c;
+}
+
+.bloom-btn:hover {
+  background: rgba(211, 166, 37, 0.32);
 }
 
 .yt-hidden {

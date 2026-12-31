@@ -15,6 +15,7 @@ const vinylHalo = document.getElementById("vinylHalo");
 const playStateIcon = document.getElementById("playStateIcon");
 const playerStatus = document.getElementById("playerStatus");
 const toggleSourceBtn = document.getElementById("toggleSourceBtn");
+const bloomBtn = document.getElementById("bloomBtn");
 const spotifyWrap = document.getElementById("spotifyWrap");
 const localAudio = document.getElementById("localAudio");
 
@@ -148,7 +149,7 @@ function showSlide(index) {
   nextSlideBtn.style.visibility = currentSlide === slides.length - 1 ? "hidden" : "visible";
 }
 
-// Buka surat dengan transisi amplop singkat & langsung masuk ke slide 1
+// Buka surat dengan transisi amplop singkat & langsung masuk ke slide 1 + mekar bunga
 openLetterBtn.addEventListener("click", () => {
   startPlayback();
   introCard.classList.add("is-opening");
@@ -156,6 +157,7 @@ openLetterBtn.addEventListener("click", () => {
     introScreen.hidden = true;
     mainPage.hidden = false;
     showSlide(0);
+    triggerFlowerShower(18);
   }, 240);
 });
 
@@ -242,16 +244,14 @@ if (cursorLumos && !window.matchMedia("(prefers-reduced-motion: reduce)").matche
   );
 }
 
-// Efek bunga mekar merah-emas saat layar disentuh
-document.addEventListener("click", (e) => {
-  if (e.target.closest("button, a, iframe, input")) return;
+// Efek bunga mekar merah-emas saat layar disentuh atau tombol Bunga diklik
+function spawnFlowerAt(x, y, size = 24) {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
   const bloom = document.createElement("div");
   bloom.className = "tap-bloom";
-  bloom.style.left = `${e.clientX}px`;
-  bloom.style.top = `${e.clientY}px`;
-  bloom.innerHTML = `<svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+  bloom.style.left = `${x}px`;
+  bloom.style.top = `${y}px`;
+  bloom.innerHTML = `<svg viewBox="0 0 32 32" width="${size}" height="${size}" fill="none">
     <path d="M16 16C16 10 12 6 16 4C20 6 16 10 16 16Z" fill="#9c2424"/>
     <path d="M16 16C22 16 26 12 28 16C26 20 22 16 16 16Z" fill="#740001"/>
     <path d="M16 16C16 22 20 26 16 28C12 26 16 22 16 16Z" fill="#9c2424"/>
@@ -260,6 +260,29 @@ document.addEventListener("click", (e) => {
   </svg>`;
   document.body.appendChild(bloom);
   setTimeout(() => bloom.remove(), 900);
+}
+
+function triggerFlowerShower(amount = 16) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let i = 0; i < amount; i++) {
+    setTimeout(() => {
+      const x = Math.random() * window.innerWidth;
+      const y = window.innerHeight * (0.2 + Math.random() * 0.65);
+      const size = 20 + Math.random() * 16;
+      spawnFlowerAt(x, y, size);
+    }, i * 55);
+  }
+}
+
+if (bloomBtn) {
+  bloomBtn.addEventListener("click", () => {
+    triggerFlowerShower(20);
+  });
+}
+
+document.addEventListener("click", (e) => {
+  if (e.target.closest("button, a, iframe, input")) return;
+  spawnFlowerAt(e.clientX, e.clientY, 24);
 });
 
 // Animasi bunga & kelopak merah-emas jatuh lembut
