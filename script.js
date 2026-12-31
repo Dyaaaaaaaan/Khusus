@@ -1,7 +1,5 @@
-// Opsional: isi nomor WhatsApp kamu dengan format internasional tanpa "+"
-// Contoh: "6281234567890"
-// Jika dikosongkan, tombol hanya menampilkan pesan tenang di halaman tanpa mengarahkan ke WhatsApp.
-const WHATSAPP_NUMBER = "";
+// Nomor WhatsApp tujuan balasan (format internasional tanpa "+")
+const WHATSAPP_NUMBER = "6282136286721";
 
 // ID video YouTube resmi: wave to earth - love. (Official Lyric Video)
 const YOUTUBE_VIDEO_ID = "Q49pnA4jsp8";
