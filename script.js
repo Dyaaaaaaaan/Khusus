@@ -12,6 +12,7 @@ const mainPage = document.getElementById("mainPage");
 
 const playBtn = document.getElementById("playBtn");
 const vinylDisc = document.getElementById("vinylDisc");
+const vinylHalo = document.getElementById("vinylHalo");
 const playStateIcon = document.getElementById("playStateIcon");
 const playerStatus = document.getElementById("playerStatus");
 const toggleSourceBtn = document.getElementById("toggleSourceBtn");
@@ -22,12 +23,13 @@ let ytPlayer = null;
 let ytReady = false;
 let isPlaying = false;
 let useLocalFallback = false;
-let pendingPlay = true; // Coba putar otomatis saat halaman siap
+let pendingPlay = true;
 
 function setPlayingUI(playing, statusText) {
   isPlaying = playing;
   playBtn.setAttribute("aria-pressed", String(playing));
   vinylDisc.classList.toggle("is-spinning", playing);
+  vinylHalo.classList.toggle("is-active", playing);
   playStateIcon.textContent = playing ? "❚❚" : "▶";
   if (statusText) {
     playerStatus.textContent = statusText;
@@ -92,7 +94,6 @@ window.onYouTubeIframeAPIReady = function () {
         } else if (event.data === YT.PlayerState.ENDED) {
           setPlayingUI(false, "Selesai diputar");
         } else if (event.data === YT.PlayerState.UNSTARTED && pendingPlay) {
-          // Browser HP memblokir autoplay sebelum sentuhan pertama
           setPlayingUI(false, "Sentuh piringan untuk memutar");
         }
       },
@@ -104,7 +105,6 @@ window.onYouTubeIframeAPIReady = function () {
   });
 };
 
-// Jika browser memblokir autoplay saat halaman baru dibuka, sentuhan pertama di mana saja akan langsung memutar lagu
 function unlockAudioOnFirstGesture() {
   if (!isPlaying) {
     startPlayback();
@@ -114,19 +114,12 @@ function unlockAudioOnFirstGesture() {
 document.addEventListener("touchstart", unlockAudioOnFirstGesture, { once: true, passive: true });
 document.addEventListener("click", unlockAudioOnFirstGesture, { once: true });
 
-// Buka surat langsung ke halaman 1 tanpa perlu scroll
-openLetterBtn.addEventListener("click", () => {
-  startPlayback();
-  introScreen.hidden = true;
-  mainPage.hidden = false;
-  showSlide(0);
-});
-
 // Navigasi Slide Surat (Anti-Scroll)
 const slides = document.querySelectorAll(".slide");
 const dots = document.querySelectorAll("#slideDots .dot");
 const prevSlideBtn = document.getElementById("prevSlideBtn");
 const nextSlideBtn = document.getElementById("nextSlideBtn");
+const progressFill = document.getElementById("progressFill");
 let currentSlide = 0;
 
 function showSlide(index) {
@@ -140,9 +133,22 @@ function showSlide(index) {
     d.classList.toggle("is-active", i === currentSlide);
   });
 
+  if (progressFill) {
+    const pct = ((currentSlide + 1) / slides.length) * 100;
+    progressFill.style.width = `${pct}%`;
+  }
+
   prevSlideBtn.disabled = currentSlide === 0;
   nextSlideBtn.style.visibility = currentSlide === slides.length - 1 ? "hidden" : "visible";
 }
+
+// Buka surat langsung ke halaman 1
+openLetterBtn.addEventListener("click", () => {
+  startPlayback();
+  introScreen.hidden = true;
+  mainPage.hidden = false;
+  showSlide(0);
+});
 
 prevSlideBtn.addEventListener("click", () => {
   showSlide(currentSlide - 1);
@@ -151,6 +157,33 @@ prevSlideBtn.addEventListener("click", () => {
 nextSlideBtn.addEventListener("click", () => {
   showSlide(currentSlide + 1);
 });
+
+// Dukungan swipe kiri/kanan di HP
+const letterCard = document.querySelector(".letter");
+let touchStartX = 0;
+
+letterCard.addEventListener(
+  "touchstart",
+  (e) => {
+    touchStartX = e.changedTouches[0].clientX;
+  },
+  { passive: true }
+);
+
+letterCard.addEventListener(
+  "touchend",
+  (e) => {
+    const diff = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(diff) > 48) {
+      if (diff < 0 && currentSlide < slides.length - 1) {
+        showSlide(currentSlide + 1);
+      } else if (diff > 0 && currentSlide > 0) {
+        showSlide(currentSlide - 1);
+      }
+    }
+  },
+  { passive: true }
+);
 
 // Tombol Play/Pause
 playBtn.addEventListener("click", async () => {
@@ -172,31 +205,25 @@ toggleSourceBtn.addEventListener("click", () => {
   toggleSourceBtn.textContent = isHidden ? "Tutup Spotify" : "Spotify";
 });
 
-// Scroll Reveal lembut
-function initScrollReveal() {
-  const items = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) {
-    items.forEach((el) => el.classList.add("is-visible"));
-    return;
-  }
+// Efek bunga mekar kecil saat layar disentuh
+document.addEventListener("click", (e) => {
+  if (e.target.closest("button, a, iframe")) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -20px 0px" }
-  );
-
-  items.forEach((el, index) => {
-    el.style.transitionDelay = `${Math.min(index * 75, 300)}ms`;
-    observer.observe(el);
-  });
-}
+  const bloom = document.createElement("div");
+  bloom.className = "tap-bloom";
+  bloom.style.left = `${e.clientX}px`;
+  bloom.style.top = `${e.clientY}px`;
+  bloom.innerHTML = `<svg viewBox="0 0 32 32" width="24" height="24" fill="none">
+    <path d="M16 16C16 10 12 6 16 4C20 6 16 10 16 16Z" fill="#e6b8b0"/>
+    <path d="M16 16C22 16 26 12 28 16C26 20 22 16 16 16Z" fill="#dfa9a0"/>
+    <path d="M16 16C16 22 20 26 16 28C12 26 16 22 16 16Z" fill="#e6b8b0"/>
+    <path d="M16 16C10 16 6 20 4 16C6 12 10 16 16 16Z" fill="#dfa9a0"/>
+    <circle cx="16" cy="16" r="2.2" fill="#8b5a52"/>
+  </svg>`;
+  document.body.appendChild(bloom);
+  setTimeout(() => bloom.remove(), 900);
+});
 
 // Animasi bunga & kelopak jatuh lembut di latar belakang
 (function initParticles() {
@@ -246,7 +273,6 @@ function initScrollReveal() {
     ctx.fillStyle = item.color;
 
     if (item.isFlower) {
-      // Bunga kecil 5 kelopak
       for (let p = 0; p < 5; p++) {
         ctx.rotate((Math.PI * 2) / 5);
         ctx.beginPath();
@@ -258,7 +284,6 @@ function initScrollReveal() {
       ctx.fillStyle = "rgba(139, 90, 82, 0.55)";
       ctx.fill();
     } else {
-      // Kelopak bunga tunggal yang melayang
       ctx.beginPath();
       ctx.moveTo(0, -item.size);
       ctx.bezierCurveTo(
